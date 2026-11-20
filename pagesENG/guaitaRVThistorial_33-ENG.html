@@ -1,5 +1,5 @@
 <!--
-  Guaita Historial v3.2 — aplicació
+  Guaita Historial v3.3 — application
   Guaita Apps · Suite d'eines autònomes per a arquitectura, BIM i documentació.
   Copyright (c) 2026 SBS BiM Consulting, Jordi Subirós
   SPDX-License-Identifier: AGPL-3.0-only
@@ -9,13 +9,13 @@
   IBM Plex (SIL OFL 1.1, © IBM Corp.) incrustat per funcionar sense connexió.
 -->
 <!DOCTYPE html>
-<html lang="ca">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Llegeix l'historial de desats dels fitxers .rvt i .rte i mostra qui ha desat el model i quan, dins del navegador.">
+<meta name="description" content="Reads the save history of .rvt and .rte files and shows who saved the model and when, inside the browser.">
 <meta name="author" content="SBS BiM Consulting, Jordi Subirós">
-<title>Guaita Historial · v3.2</title>
+<title>Guaita Historial · v3.3</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2096%2096%22%3E%3Crect%20width=%2296%22%20height=%2296%22%20fill=%22%2311150d%22/%3E%3Ccircle%20cx=%2248%22%20cy=%2254%22%20r=%2226%22%20fill=%22none%22%20stroke=%22%23D6FB41%22%20stroke-width=%223%22/%3E%3Cline%20x1=%2240%22%20y1=%2216%22%20x2=%2256%22%20y2=%2216%22%20stroke=%22%23D6FB41%22%20stroke-width=%223%22%20stroke-linecap=%22round%22/%3E%3Cline%20x1=%2248%22%20y1=%2216%22%20x2=%2248%22%20y2=%2228%22%20stroke=%22%23D6FB41%22%20stroke-width=%223%22/%3E%3Cline%20x1=%2270%22%20y1=%2230%22%20x2=%2276%22%20y2=%2224%22%20stroke=%22%23D6FB41%22%20stroke-width=%223%22%20stroke-linecap=%22round%22/%3E%3Cline%20x1=%2248%22%20y1=%2254%22%20x2=%2248%22%20y2=%2238%22%20stroke=%22%23D6FB41%22%20stroke-width=%223%22%20stroke-linecap=%22round%22/%3E%3Crect%20x=%2243%22%20y=%2249%22%20width=%2210%22%20height=%2210%22%20fill=%22%2300E5FF%22/%3E%3C/svg%3E">
 <style>
 /* IBM Plex (SIL Open Font License 1.1, © IBM Corp.) · subconjunt llatí incrustat */
@@ -193,10 +193,10 @@ details p{padding:0 14px 12px;margin:0}
 <script>(function(){try{if(localStorage.getItem('guaita-historial-tema')==='clar')document.body.classList.add('light');}catch(e){}})();</script>
 <header id="app-header">
   <a class="brand" href="../index.html"><span class="cells"><i></i><i></i><i></i><i></i></span><span>GUAITA <small>HISTORIAL</small></span></a>
-  <span class="ver">v3.2</span>
+  <span class="ver">v3.3</span>
   <div class="hdr-r">
-    <a class="btn ghost" href="130_HLP_Guaita_RVT_Historial-ajuda_32.html" lang="ca">Ajuda</a>
-    <a class="btn ghost" href="../pagesENG/guaitaRVThistorial_32-ENG.html" lang="en">EN</a>
+    <a class="btn ghost" href="130_HLP_Guaita_RVT_Historial-ajuda_33-ENG.html" lang="en">Help</a>
+    <a class="btn ghost" href="../pagesCAT/guaitaRVThistorial_33.html" lang="ca">CA</a>
     <button id="theme-btn" class="btn ghost" type="button" aria-pressed="false" aria-label="Canvia el tema"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
   </div>
 </header>
@@ -204,26 +204,26 @@ details p{padding:0 14px 12px;margin:0}
 <main>
   <div class="bar">
     <div class="field">
-      <span class="lab">Opció 1 · Fitxers <span class="dim">(multiselecció Ctrl/Cmd)</span></span>
+      <span class="lab">Option 1 · Files <span class="dim">(multi-select Ctrl/Cmd)</span></span>
       <div class="row"><input type="file" id="file-input" multiple accept=".rvt"></div>
     </div>
     <div class="field">
-      <span class="lab">Opció 2 · Carpeta</span>
+      <span class="lab">Option 2 · Folder</span>
       <div class="row">
         <input type="file" id="folder-input" webkitdirectory directory multiple>
-        <label class="chk"><input type="checkbox" id="include-subfolders" checked> subcarpetes</label>
-        <label class="chk" title="Inclou també les plantilles .rte (tenen el mateix historial de desats)"><input type="checkbox" id="include-rte"> incloure .rte</label>
+        <label class="chk"><input type="checkbox" id="include-subfolders" checked> subfolders</label>
+        <label class="chk" title="Also include .rte templates (they hold the same save history)"><input type="checkbox" id="include-rte"> include .rte</label>
       </div>
     </div>
-    <button id="clear-btn" class="btn" type="button">Netejar</button>
-    <button id="export-btn" class="btn primary" type="button" disabled>Exporta TSV</button>
-    <p class="note">Tot el processament és local al navegador; cap fitxer s'envia enlloc. Les hores es mostren en la zona horària local de l'equip.</p>
+    <button id="clear-btn" class="btn" type="button">Clear</button>
+    <button id="export-btn" class="btn primary" type="button" disabled>Export TSV</button>
+    <p class="note">All processing happens locally in the browser; no file is sent anywhere. Times are shown in this device's local time zone.</p>
   </div>
 
   <div class="bar bar-2">
-    <button id="highlight-btn" class="btn" type="button" aria-pressed="false">Marca fitxers amb més d'un usuari</button>
-    <label>Durada mínima esperada <input type="number" id="minspan-input" min="0" step="1" placeholder="—" title="Marca en ambre els fitxers amb un abast inferior a aquests dies"> dies</label>
-    <label>Usuaris excepció <input type="text" id="exceptions-input" placeholder="p. ex. admin, backup, bim_manager (separa amb comes)"></label>
+    <button id="highlight-btn" class="btn" type="button" aria-pressed="false">Flag files saved by more than one user</button>
+    <label>Minimum expected span <input type="number" id="minspan-input" min="0" step="1" placeholder="—" title="Flags in amber the files whose span is shorter than this many days"> days</label>
+    <label>Excluded users <input type="text" id="exceptions-input" placeholder="e.g. admin, backup, bim_manager (comma-separated)"></label>
     <div id="multi-summary" class="summary"></div>
   </div>
 
@@ -232,49 +232,52 @@ details p{padding:0 14px 12px;margin:0}
   <div class="table-wrap">
     <table>
       <thead>
-        <tr><th>Fitxer</th><th>Carpeta</th><th>Desats i robustesa</th><th>Project Info (metadades)</th><th>Desats per usuari</th><th>Historial (data i hora · modificat per)</th></tr>
+        <tr><th>File</th><th>Folder</th><th>Saves and robustness</th><th>Project Info (metadata)</th><th>Saves per user</th><th>History (date and time · saved by)</th></tr>
       </thead>
       <tbody id="results-body">
-        <tr id="empty-state"><td colspan="6" class="muted" style="padding:44px 12px;text-align:center">Encara no s'ha analitzat cap fitxer. Selecciona fitxers o una carpeta a dalt.</td></tr>
+        <tr id="empty-state"><td colspan="6" class="muted" style="padding:44px 12px;text-align:center">No file analysed yet. Select files or a folder above.</td></tr>
       </tbody>
     </table>
   </div>
 </main>
 
 <footer class="foot">
-  <span>SBS BiM Consulting · Jordi Subirós · AGPL-3.0-only · Versió 3.2</span>
-  <span><a href="../index.html">Presentació</a> · <a href="https://github.com/subi2/guaitaRVThistorial">GitHub</a></span>
+  <span>SBS BiM Consulting · Jordi Subirós · AGPL-3.0-only · Version 3.3</span>
+  <span><a href="../index.html">Presentation</a> · <a href="https://github.com/subi2/guaitaRVThistorial">GitHub</a></span>
 </footer>
 
 <script type="module">
 const T = {
-  errOle: "No és un fitxer OLE2/CFBF vàlid.",
-  oneSave: "un sol desat", unitMin: " min", unitH: " h", unitDays: " dies",
-  sparkLabel: "Distribució dels desats en el temps",
-  direct: "Selecció directa", root: "Arrel",
-  noValid: "No s'han trobat fitxers .rvt/.rte vàlids segons la selecció.",
-  analysing: (i, n, f) => `Analitzant ${i} de ${n}: ${f}…`,
-  done: n => `Anàlisi completada. ${n} fitxer(s) processat(s).`,
-  errRow: m => `Error en analitzar el fitxer: ${m}`,
-  noMeta: "No s'ha trobat Project Info.",
-  noIncr: "No s'ha trobat la taula d'increments (fitxer sense historial de desats o no col·laboratiu).",
-  noHistTsv: "(sense historial)",
-  sumNone: "Encara no s'ha analitzat cap fitxer.",
-  sumMulti: (n, t) => `⚠ ${n} fitxer(s) amb més d'un usuari (de ${t}):`,
-  sumMultiNone: t => `✓ Cap fitxer amb més d'un usuari (de ${t} analitzat(s))`,
-  sumShort: (n, d) => `⚠ ${n} fitxer(s) amb un abast inferior a ${d} dies:`,
-  sumShortNone: d => `✓ Tots els fitxers superen els ${d} dies d'abast`,
-  saves: "desats", decl: "decl.", span: "Abast", activeDays: "Dies actius", sessions: "Sessions", last48: "Últ. 48 h",
-  tipFirst: "Del primer al darrer desat",
-  tipActive: "Dies naturals distints amb algun desat",
-  tipSessions: h => `Desats separats per més de ${h} h compten com a sessions diferents`,
-  tipCram: h => `Percentatge de desats fets dins les últimes ${h} h abans del darrer`,
-  tipDecl: "Valor declarat a BasicFileInfo",
-  hDate: "Data i hora", hUser: "Modificat per", hInc: "Inc.",
-  emptyState: "Encara no s'ha analitzat cap fitxer. Selecciona fitxers o una carpeta a dalt.",
-  tsv: ["Fitxer", "Carpeta", "Mida (MB)", "Increment", "Data i hora", "Modificat per", "Total desats (fitxer)",
-        "Primer desat", "Darrer desat", "Abast (dies)", "Dies actius", "Sessions", "Concentració 48h (%)", "Build", "Project Info"],
-  themeLight: "Mode clar", themeDark: "Mode fosc"
+  errOle: "Not a valid OLE2/CFBF file.",
+  oneSave: "one save only", unitMin: " min", unitH: " h", unitDays: " days",
+  sparkLabel: "Distribution of saves over time",
+  direct: "Direct selection", root: "Root",
+  noValid: "No valid .rvt/.rte files found in the selection.",
+  analysing: (i, n, f) => `Analysing ${i} of ${n}: ${f}…`,
+  done: n => `Analysis complete. ${n} file(s) processed.`,
+  errRow: m => `Error analysing the file: ${m}`,
+  noMeta: "Project Info not found.",
+  noIncr: "Increment table not found (file without save history or not collaborative).",
+  noHistTsv: "(no history)",
+  sumNone: "No file analysed yet.",
+  sumMulti: (n, t) => `⚠ ${n} file(s) saved by more than one user (of ${t}):`,
+  sumMultiNone: t => `✓ No file saved by more than one user (of ${t} analysed)`,
+  sumShort: (n, d) => `⚠ ${n} file(s) with a span shorter than ${d} days:`,
+  sumShortNone: d => `✓ All files exceed ${d} days of span`,
+  saves: "saves", decl: "decl.", span: "Span", activeDays: "Active days", sessions: "Sessions", last48: "Last 48 h",
+  tipFirst: "From the first to the last save",
+  tipActive: "Distinct calendar days with at least one save",
+  tipSessions: h => `Saves separated by more than ${h} h count as different sessions`,
+  tipCram: h => `Percentage of saves made within ${h} h before the last one`,
+  tipDecl: "Value declared in BasicFileInfo",
+  hDate: "Date and time", hUser: "Saved by", hInc: "Inc.",
+  emptyState: "No file analysed yet. Select files or a folder above.",
+  tsv: ["File", "Folder", "Size (MB)", "Increment", "Date and time", "Saved by", "Total saves (file)",
+        "First save", "Last save", "Span (days)", "Active days", "Sessions", "Concentration 48h (%)", "Build", "Project Info"],
+  exSuffix: " - (excluded user)",
+  counted: (n, t) => `${n} of ${t} saves counted`,
+  allExcl: "All saves are from excluded users: no span.",
+  themeLight: "Light mode", themeDark: "Dark mode"
 };
     // =========================================================================
     //  MOTOR: parser OLE2/CFBF + gunzip + DocumentIncrementTable
@@ -603,17 +606,26 @@ function getExceptions() {
 function effectiveUsers(byUser, ex) {
   return byUser.filter(([u]) => !ex.has(String(u).trim().toLowerCase()));
 }
+const isEx = (u, ex) => ex.has(String(u).trim().toLowerCase());
+const exKey = ex => [...ex].sort().join('\u0001');
+// Robustesa temporal calculada només amb els desats dels usuaris no exclosos
+function effTiming(result, ex) {
+  if (!ex.size) return result.timing;
+  return analyzeTiming(result.history.filter(r => !isEx(r.user, ex)));
+}
 
 function refresh() {
   const ex = getExceptions();
   const minDays = parseFloat(spanIn.value);
   const hasMin = Number.isFinite(minDays) && minDays > 0;
   const multi = [], short = [];
+  const key = exKey(ex);
   for (const item of processed) {
+    if (item.tr.dataset.ex !== key) renderCells(item.tr, item.result, ex);
     const isMulti = effectiveUsers(item.result.byUser, ex).length > 1;
     item.tr.classList.toggle('row-multi', hlOn && isMulti);
     if (isMulti) multi.push(item.file.name);
-    const t = item.result.timing;
+    const t = effTiming(item.result, ex);
     const isShort = hasMin && t != null && t.spanDays < minDays;
     if (isShort) short.push(item.file.name);
     const el = item.tr.querySelector('.js-span');
@@ -645,37 +657,53 @@ function renderMeta(lines) {
     return `<div><span class="k">${esc(k)}:</span> ${v ? esc(v) : '<span class="muted">—</span>'}</div>`;
   }).join('');
 }
-function renderByUser(bu) {
+const uLabel = (u, ex) => esc(u) + (isEx(u, ex) ? esc(T.exSuffix) : '');
+function renderByUser(bu, ex) {
   if (!bu.length) return '<span class="muted">—</span>';
-  return bu.map(([u, c]) => `<div class="urow"><span class="user" title="${esc(u)}">${esc(u)}</span><span class="badge-n">${c}</span></div>`).join('');
+  return bu.map(([u, c]) => `<div class="urow"><span class="user" title="${esc(u)}">${uLabel(u, ex)}</span><span class="badge-n">${c}</span></div>`).join('');
 }
-function renderHistory(h) {
+function renderHistory(h, ex) {
   if (!h.length) return `<span class="muted">${T.noIncr}</span>`;
-  const rows = h.map(r => `<div class="hrow"><span class="mono">${fmtDateTime(r.ts)}</span><span class="user" title="${esc(r.user)}">${esc(r.user)}</span><span class="inc mono">#${r.increment ?? '?'}</span></div>`).join('');
+  const rows = h.map(r => `<div class="hrow"><span class="mono">${fmtDateTime(r.ts)}</span><span class="user" title="${esc(r.user)}">${uLabel(r.user, ex)}</span><span class="inc mono">#${r.increment ?? '?'}</span></div>`).join('');
   return `<div class="hrow head"><span>${T.hDate}</span><span>${T.hUser}</span><span>${T.hInc}</span></div>${rows}`;
 }
 
-function addRow(file, folder, r) {
-  const tr = document.createElement('tr');
+function renderSaves(r, ex) {
   const mismatch = r.declaredIncrements != null && r.declaredIncrements !== r.totalSaves;
-  const t = r.timing;
-  let saves = `<div class="count"><span class="big${mismatch ? ' warn' : ''}">${r.totalSaves}</span><span class="dim">${T.saves}</span></div>`;
+  const t = effTiming(r, ex);
+  let h = `<div class="count"><span class="big${mismatch ? ' warn' : ''}">${r.totalSaves}</span><span class="dim">${T.saves}</span></div>`;
   if (r.declaredIncrements != null)
-    saves += `<div class="dim" title="${T.tipDecl}">${T.decl} ${r.declaredIncrements}${mismatch ? ' ⚠' : ''}</div>`;
-  if (t) saves += `<dl class="rob">
+    h += `<div class="dim" title="${T.tipDecl}">${T.decl} ${r.declaredIncrements}${mismatch ? ' ⚠' : ''}</div>`;
+  if (t && t.count !== r.totalSaves) h += `<div class="dim">${T.counted(t.count, r.totalSaves)}</div>`;
+  if (t) h += `<dl class="rob">
       <div title="${T.tipFirst}"><dt>${T.span}</dt><dd class="js-span"></dd></div>
       <div title="${T.tipActive}"><dt>${T.activeDays}</dt><dd>${t.activeDays}</dd></div>
       <div title="${T.tipSessions(SESSION_GAP_H)}"><dt>${T.sessions}</dt><dd>${t.sessions}</dd></div>
       <div title="${T.tipCram(CRAM_WINDOW_H)}"><dt>${T.last48}</dt><dd class="${t.count > 1 && t.cram >= 0.8 ? 'warn' : ''}">${Math.round(t.cram * 100)}%</dd></div>
     </dl><div class="spark">${sparkline(t)}</div>`;
+  else if (r.history.length) h += `<div class="dim">${T.allExcl}</div>`;
+  return h;
+}
+
+// Cel·les que depenen de les excepcions: desats i robustesa, usuaris i historial
+function renderCells(tr, r, ex) {
+  tr.querySelector('.c-saves').innerHTML = renderSaves(r, ex);
+  tr.querySelector('.c-users .scroll').innerHTML = renderByUser(r.byUser, ex);
+  tr.querySelector('.c-hist .scroll').innerHTML = renderHistory(r.history, ex);
+  tr.dataset.ex = exKey(ex);
+}
+
+function addRow(file, folder, r) {
+  const tr = document.createElement('tr');
   const build = r.meta['Build'] ? `<div class="dim build" title="${esc(r.meta['Build'])}">build ${esc(r.meta['Build'])}</div>` : '';
   tr.innerHTML = `
     <td><div class="fname" title="${esc(file.name)}">${esc(file.name)}</div><div class="dim">${mb(file.size)} MB</div>${build}</td>
     <td class="folder">${esc(folder)}</td>
-    <td>${saves}</td>
+    <td class="c-saves"></td>
     <td class="meta"><div class="scroll">${renderMeta(r.metaLines)}</div></td>
-    <td class="users"><div class="scroll">${renderByUser(r.byUser)}</div></td>
-    <td class="hist"><div class="scroll">${renderHistory(r.history)}</div></td>`;
+    <td class="users c-users"><div class="scroll"></div></td>
+    <td class="hist c-hist"><div class="scroll"></div></td>`;
+  renderCells(tr, r, getExceptions());
   tbody.appendChild(tr);
   return tr;
 }
@@ -751,11 +779,12 @@ clearBtn.addEventListener('click', () => {
 exportBtn.addEventListener('click', () => {
   if (!processed.length) return;
   let tsv = T.tsv.join('\t') + '\n';
+  const exSet = getExceptions();
   for (const { file, folder, result } of processed) {
     const sizeMB = (file.size / 1048576).toFixed(2);
     const build = result.meta['Build'] || '';
     const info = (result.metaLines || []).join(' | ');
-    const t = result.timing;
+    const t = effTiming(result, exSet);
     const tc = t
       ? [fmtDateTime(t.first), fmtDateTime(t.last), t.spanDays.toFixed(2), t.activeDays, t.sessions, Math.round(t.cram * 100)]
       : ['', '', '', '', '', ''];

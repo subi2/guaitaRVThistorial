@@ -17,13 +17,13 @@
 
 # English
 
-`v3.2 · User guide`
+`v3.3 · User guide`
 
 ## Who saved the model, and when — read from the file itself.
 
 Guaita Historial reads the save history stored inside `.rvt` and `.rte` files and shows, for each file, who saved it, when, and how robust that history is. Everything runs in your browser: no file is uploaded anywhere.
 
-**Files:** [Application (ENG)](pagesENG/guaitaRVThistorial_32-ENG.html) · [User guide (ENG)](pagesENG/130_HLP_Guaita_RVT_Historial-ajuda_32-ENG.html) · [Application (CAT)](pagesCAT/guaitaRVThistorial_32.html) · [Manual (CAT)](pagesCAT/130_HLP_Guaita_RVT_Historial-ajuda_32.html) · [Landing page](index.html) · [Català](#català)
+**Files:** [Application (ENG)](pagesENG/guaitaRVThistorial_33-ENG.html) · [User guide (ENG)](pagesENG/130_HLP_Guaita_RVT_Historial-ajuda_33-ENG.html) · [Application (CAT)](pagesCAT/guaitaRVThistorial_33.html) · [Manual (CAT)](pagesCAT/130_HLP_Guaita_RVT_Historial-ajuda_33.html) · [Landing page](index.html) · [Català](#català)
 
 ---
 
@@ -86,7 +86,7 @@ A file created from a template reports the age of the document, not the working 
 
 ## 06 · Flagging multi-user files
 
-Press **Flag files saved by more than one user**. Matching rows are highlighted and the summary lists them. Users named in **Excluded users** (comma, semicolon or new line separated, case-insensitive) are not counted. The **Minimum expected span** marks in amber any file shorter than the number of days you enter.
+Press **Flag files saved by more than one user**. Matching rows are highlighted and the summary lists them. Users named in **Excluded users** (comma, semicolon or new line separated, case-insensitive) are not counted. The **Minimum expected span** marks in amber any file shorter than the number of days you enter. Since v3.3, exclusions also recalculate the span, active days, sessions, last-48 h share and the chart; excluded users stay listed, labelled `- (excluded user)`.
 
 ## 07 · Export to TSV
 
@@ -114,7 +114,7 @@ IBM Plex is distributed under the SIL Open Font License 1.1 and is embedded unch
 
 ---
 
-**Repository:** https://github.com/subi2/guaitaRVThistorial · **Version:** 3.2
+**Repository:** https://github.com/subi2/guaitaRVThistorial · **Version:** 3.3
 
 ---
 
@@ -122,13 +122,13 @@ IBM Plex is distributed under the SIL Open Font License 1.1 and is embedded unch
 
 # Català
 
-`v3.2 · Manual d'ús`
+`v3.3 · Manual d'ús`
 
 ## Qui ha desat el model, i quan — llegit del mateix fitxer.
 
 Guaita Historial llegeix l'historial de desats que el fitxer `.rvt` o `.rte` porta a dins i mostra, per a cada fitxer, qui l'ha desat, quan i com de robusta és aquesta història. Tot funciona al navegador: cap fitxer no es puja enlloc.
 
-**Fitxers:** [Aplicació (CAT)](pagesCAT/guaitaRVThistorial_32.html) · [Manual (CAT)](pagesCAT/130_HLP_Guaita_RVT_Historial-ajuda_32.html) · [Application (ENG)](pagesENG/guaitaRVThistorial_32-ENG.html) · [User guide (ENG)](pagesENG/130_HLP_Guaita_RVT_Historial-ajuda_32-ENG.html) · [Pàgina de presentació](index.html) · [English](#english)
+**Fitxers:** [Aplicació (CAT)](pagesCAT/guaitaRVThistorial_33.html) · [Manual (CAT)](pagesCAT/130_HLP_Guaita_RVT_Historial-ajuda_33.html) · [Application (ENG)](pagesENG/guaitaRVThistorial_33-ENG.html) · [User guide (ENG)](pagesENG/130_HLP_Guaita_RVT_Historial-ajuda_33-ENG.html) · [Pàgina de presentació](index.html) · [English](#english)
 
 ---
 
@@ -191,7 +191,7 @@ Un fitxer creat a partir d'una plantilla mostra l'edat del document, no el temps
 
 ## 06 · Marcar fitxers amb més d'un usuari
 
-Prem **Marca fitxers amb més d'un usuari**. Les files que compleixen la condició es ressalten i el resum les enumera. Els usuaris escrits a **Usuaris excepció** (separats per comes, punt i coma o salt de línia; sense distingir majúscules) no es compten. La **Durada mínima esperada** marca en ambre els fitxers amb un abast inferior als dies indicats.
+Prem **Marca fitxers amb més d'un usuari**. Les files que compleixen la condició es ressalten i el resum les enumera. Els usuaris escrits a **Usuaris excepció** (separats per comes, punt i coma o salt de línia; sense distingir majúscules) no es compten. La **Durada mínima esperada** marca en ambre els fitxers amb un abast inferior als dies indicats. Des de la v3.3, les excepcions també recalculen l'abast, els dies actius, les sessions, les «Últ. 48 h» i el gràfic; els usuaris exclosos continuen a la llista amb el sufix `- (usuari exclòs)`.
 
 ## 07 · Exportar a TSV
 
@@ -219,4 +219,4 @@ IBM Plex es distribueix sota la SIL Open Font License 1.1 i va incrustat sense m
 
 ---
 
-**Repositori:** https://github.com/subi2/guaitaRVThistorial · **Versió:** 3.2
+**Repositori:** https://github.com/subi2/guaitaRVThistorial · **Versió:** 3.3
